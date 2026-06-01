@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成友建設株式会社 採用サイト｜世界に一つ 成友の家づくり</title>
+<meta name="description" content="成友建設株式会社の採用サイト。性能×デザインを追求する注文住宅会社で、本当に良いと思える家をお客様に届ける仲間を募集しています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16243d;
+    --navy-deep:#0d172a;
+    --blue:#2b4a78;
+    --gold:#b89968;
+    --gold-light:#cdb289;
+    --paper:#f6f3ee;
+    --paper-2:#efeae1;
+    --ink:#1c2230;
+    --gray:#6b7280;
+    --line:rgba(255,255,255,.14);
+    --mincho:"Shippori Mincho", serif;
+    --sans:"Noto Sans JP", sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.9;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .mincho{font-family:var(--mincho)}
+
+  /* ===== Header ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;
+    transition:.4s ease;
+  }
+  header.scrolled{
+    background:rgba(13,23,42,.92);
+    backdrop-filter:blur(10px);
+    padding:12px 32px;
+    box-shadow:0 4px 24px rgba(0,0,0,.18);
+  }
+  .logo{
+    font-family:var(--mincho);
+    color:#fff;font-weight:700;font-size:22px;letter-spacing:.14em;
+  }
+  .logo span{color:var(--gold-light);font-size:13px;display:block;letter-spacing:.3em;font-weight:500;margin-top:2px}
+  .nav-cta{
+    display:inline-block;
+    background:var(--gold);color:#fff;
+    padding:11px 26px;border-radius:50px;
+    font-size:14px;font-weight:700;letter-spacing:.08em;
+    transition:.3s;
+  }
+  .nav-cta:hover{background:var(--gold-light);transform:translateY(-2px)}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;align-items:center;
+    background:var(--navy-deep);
+    color:#fff;overflow:hidden;
+  }
+  .hero .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:url("img/building.jpg") center 40%/cover no-repeat;
+    transform:scale(1.05);
+  }
+  .hero .hero-overlay{
+    position:absolute;inset:0;z-index:1;
+    background:
+      linear-gradient(105deg, rgba(13,23,42,.94) 0%, rgba(13,23,42,.86) 42%, rgba(22,36,61,.55) 75%, rgba(22,36,61,.4) 100%),
+      radial-gradient(120% 90% at 85% 10%, rgba(43,74,120,.45) 0%, transparent 60%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(80% 80% at 70% 40%, #000 0%, transparent 80%);
+  }
+  .hero-inner{position:relative;z-index:2;padding-top:90px}
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:13px;letter-spacing:.32em;color:var(--gold-light);
+    margin-bottom:30px;font-weight:500;
+  }
+  .hero .eyebrow::before{content:"";width:42px;height:1px;background:var(--gold)}
+  .hero h1{
+    font-family:var(--mincho);
+    font-size:clamp(34px,6.4vw,76px);
+    font-weight:800;line-height:1.28;letter-spacing:.04em;
+    margin-bottom:28px;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(transparent 64%, rgba(184,153,104,.4) 64%);
+  }
+  .hero p.lead{
+    font-size:clamp(15px,2vw,19px);
+    font-weight:300;line-height:2.1;color:rgba(255,255,255,.82);
+    max-width:620px;margin-bottom:44px;
+  }
+  .hero-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .btn-primary{
+    display:inline-block;background:var(--gold);color:#fff;
+    padding:17px 44px;border-radius:50px;font-weight:700;
+    letter-spacing:.08em;font-size:15px;transition:.3s;
+    box-shadow:0 10px 30px rgba(184,153,104,.32);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(184,153,104,.45)}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:9px;
+    color:#fff;font-weight:500;font-size:15px;letter-spacing:.06em;
+    border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:4px;transition:.3s;
+  }
+  .btn-ghost:hover{color:var(--gold-light);border-color:var(--gold-light)}
+  .scroll-hint{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    z-index:3;color:rgba(255,255,255,.6);font-size:11px;letter-spacing:.3em;
+    writing-mode:vertical-rl;display:flex;align-items:center;gap:14px;
+  }
+  .scroll-hint::after{content:"";width:1px;height:56px;background:linear-gradient(var(--gold),transparent);animation:scroll-line 2s infinite}
+  @keyframes scroll-line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ===== Section base ===== */
+  section{position:relative}
+  .sec{padding:120px 0}
+  .sec-head{text-align:center;margin-bottom:64px}
+  .sec-head .en{
+    font-size:13px;letter-spacing:.34em;color:var(--gold);font-weight:700;
+    display:block;margin-bottom:16px;text-transform:uppercase;
+  }
+  .sec-head h2{
+    font-family:var(--mincho);
+    font-size:clamp(27px,4.4vw,42px);font-weight:800;letter-spacing:.05em;
+    line-height:1.5;color:var(--navy);
+  }
+  .sec-head h2 .accent{
+    color:var(--gold);
+    background:linear-gradient(transparent 68%, rgba(184,153,104,.28) 68%);
+  }
+  .sec-head p{margin-top:22px;color:var(--gray);font-size:15px;font-weight:300}
+
+  /* ===== Message / Why ===== */
+  .why{background:var(--paper);}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:10px}
+  .why-card{
+    background:#fff;border-radius:18px;padding:44px 32px;
+    box-shadow:0 18px 50px rgba(22,36,61,.07);
+    border:1px solid rgba(22,36,61,.05);
+    transition:.4s;position:relative;overflow:hidden;
+  }
+  .why-card::before{
+    content:"";position:absolute;top:0;left:0;width:100%;height:4px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light));
+    transform:scaleX(0);transform-origin:left;transition:.4s;
+  }
+  .why-card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(22,36,61,.13)}
+  .why-card:hover::before{transform:scaleX(1)}
+  .why-num{font-family:var(--mincho);font-size:15px;color:var(--gold);letter-spacing:.2em;font-weight:700;margin-bottom:18px}
+  .why-card h3{font-family:var(--mincho);font-size:21px;font-weight:700;color:var(--navy);margin-bottom:16px;line-height:1.6}
+  .why-card p{font-size:14.5px;color:#4b5563;font-weight:300;line-height:2}
+
+  /* ===== Numbers band ===== */
+  .band{
+    background:linear-gradient(150deg,var(--navy-deep),var(--navy) 60%,var(--blue));
+    color:#fff;padding:90px 0;position:relative;overflow:hidden;
+  }
+  .band::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(70% 100% at 50% 0%,#000,transparent)}
+  .band-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .band-item .num{font-family:var(--mincho);font-size:clamp(38px,6vw,58px);font-weight:800;color:var(--gold-light);line-height:1.15}
+  .band-item .num.sm{font-size:clamp(26px,3.6vw,36px);line-height:1.4}
+  .band-item .num small{font-size:.42em;margin-left:4px;color:#fff}
+  .band-item .label{margin-top:14px;font-size:13.5px;letter-spacing:.1em;color:rgba(255,255,255,.78);font-weight:300}
+
+  /* ===== Fields / 職種 ===== */
+  .fields{background:#fff}
+  .field-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .field-card{
+    position:relative;border-radius:16px;overflow:hidden;
+    background:linear-gradient(160deg,var(--navy),var(--navy-deep));
+    color:#fff;padding:38px 26px 32px;min-height:230px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    transition:.4s;
+  }
+  .field-card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px;opacity:.6}
+  .field-card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(22,36,61,.28)}
+  .field-card .fc-en{position:relative;font-family:var(--mincho);font-size:13px;letter-spacing:.24em;color:var(--gold-light);font-weight:600;margin-bottom:auto}
+  .field-card h3{position:relative;font-family:var(--mincho);font-size:23px;font-weight:800;letter-spacing:.06em;margin-bottom:12px}
+  .field-card p{position:relative;font-size:13px;font-weight:300;color:rgba(255,255,255,.8);line-height:1.85}
+  .field-card .fc-num{position:absolute;top:20px;right:22px;font-family:var(--mincho);font-size:46px;font-weight:800;color:rgba(184,153,104,.22);line-height:1}
+
+  /* ===== Interviews ===== */
+  .interview{background:var(--paper-2)}
+  .iv{
+    display:grid;grid-template-columns:.85fr 1.15fr;gap:0;
+    background:#fff;border-radius:22px;overflow:hidden;margin-bottom:60px;
+    box-shadow:0 24px 60px rgba(22,36,61,.1);
+  }
+  .iv:nth-child(even){grid-template-columns:1.15fr .85fr}
+  .iv:nth-child(even) .iv-photo{order:2}
+  .iv-photo{
+    position:relative;min-height:440px;
+    background:linear-gradient(150deg,var(--blue),var(--navy));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    overflow:hidden;
+  }
+  .iv-photo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+  .iv-photo .ph-initial{font-family:var(--mincho);font-size:120px;font-weight:800;opacity:.16;position:relative}
+  .iv-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+  .iv-photo .ph-tag{position:absolute;top:24px;left:24px;z-index:2;background:var(--gold);color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;padding:7px 18px;border-radius:50px;box-shadow:0 6px 18px rgba(13,23,42,.3)}
+  /* 栗山: 写真なし — デザインモチーフ */
+  .iv-photo.motif{flex-direction:column;gap:14px}
+  .iv-photo.motif .m-en{position:relative;font-family:var(--mincho);font-size:15px;letter-spacing:.32em;color:var(--gold-light);font-weight:600}
+  .iv-photo.motif .m-char{position:relative;font-family:var(--mincho);font-size:150px;font-weight:800;line-height:1;color:#fff;opacity:.92;text-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .iv-photo.motif .m-sub{position:relative;font-size:12.5px;letter-spacing:.14em;color:rgba(255,255,255,.62);font-weight:300}
+  .iv-body{padding:50px 48px}
+  .iv-meta{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+  .iv-name{font-family:var(--mincho);font-size:30px;font-weight:800;color:var(--navy)}
+  .iv-role{font-size:14px;color:var(--gold);font-weight:700;letter-spacing:.08em}
+  .iv-facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+  .iv-facts span{font-size:12px;background:var(--paper);color:#55607a;padding:6px 14px;border-radius:50px;font-weight:500;border:1px solid rgba(22,36,61,.06)}
+  .iv-quote{
+    font-family:var(--mincho);font-size:21px;font-weight:700;color:var(--navy);
+    line-height:1.7;margin-bottom:22px;padding-left:18px;border-left:3px solid var(--gold);
+  }
+  .iv-text{font-size:14.5px;color:#4b5563;font-weight:300;line-height:2.05}
+  .iv-text + .iv-text{margin-top:14px}
+  .iv-president{margin-top:24px;padding:16px 20px;background:var(--paper);border-radius:12px;font-size:13.5px;color:#55607a}
+  .iv-president b{color:var(--navy);font-weight:700;display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em}
+
+  /* ===== Voice / message ===== */
+  .message{
+    background:
+      linear-gradient(160deg,rgba(13,23,42,.93),rgba(22,36,61,.9) 70%),
+      url("img/facade.jpg") center 35%/cover no-repeat;
+    color:#fff;padding:130px 0;text-align:center;position:relative;overflow:hidden;
+  }
+  .message::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+  .message .inner{position:relative;max-width:760px;margin:0 auto}
+  .message .portrait{width:168px;height:168px;border-radius:50%;object-fit:cover;object-position:center 25%;margin:0 auto 26px;display:block;border:3px solid rgba(184,153,104,.55);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+  .message .signoff{margin-top:30px;font-size:13px;letter-spacing:.12em;color:rgba(255,255,255,.66);font-weight:300}
+  .message .signoff b{font-family:var(--mincho);display:block;font-size:17px;color:var(--gold-light);font-weight:700;letter-spacing:.06em;margin-top:6px}
+  .message .en{font-size:13px;letter-spacing:.34em;color:var(--gold-light);font-weight:700;display:block;margin-bottom:26px}
+  .message h2{font-family:var(--mincho);font-size:clamp(26px,4.6vw,40px);font-weight:800;line-height:1.7;margin-bottom:36px;letter-spacing:.04em}
+  .message p{font-size:16px;font-weight:300;line-height:2.2;color:rgba(255,255,255,.82)}
+  .message .tags{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:44px}
+  .message .tags span{font-family:var(--mincho);font-size:18px;font-weight:700;color:var(--gold-light);padding:0 6px}
+
+  /* ===== Requirements ===== */
+  .req{background:var(--paper)}
+  .req-table{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(22,36,61,.08);border:1px solid rgba(22,36,61,.05)}
+  .req-row{display:grid;grid-template-columns:200px 1fr;border-bottom:1px solid rgba(22,36,61,.07)}
+  .req-row:last-child{border-bottom:none}
+  .req-row dt{background:var(--navy);color:#fff;padding:22px 28px;font-weight:700;font-size:14px;letter-spacing:.06em;display:flex;align-items:center}
+  .req-row dd{padding:22px 32px;font-size:14.5px;color:#4b5563;font-weight:300;line-height:1.9}
+
+  /* ===== CTA ===== */
+  .cta{
+    background:
+      linear-gradient(160deg, rgba(22,36,61,.93) 0%, rgba(13,23,42,.9) 100%),
+      radial-gradient(120% 100% at 50% 0%, rgba(184,153,104,.28) 0%, transparent 55%),
+      url("img/team.jpg") center 32%/cover no-repeat;
+    color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;
+  }
+  .cta h2{font-family:var(--mincho);font-size:clamp(28px,5vw,48px);font-weight:800;letter-spacing:.05em;margin-bottom:20px}
+  .cta p{font-size:15px;font-weight:300;color:rgba(255,255,255,.8);margin-bottom:44px}
+  .cta .btn-primary{font-size:16px;padding:19px 56px}
+  .cta-sub{margin-top:24px;font-size:13px;color:rgba(255,255,255,.6)}
+  .cta-sub a{color:var(--gold-light);border-bottom:1px solid var(--gold-light)}
+
+  /* ===== Footer ===== */
+  footer{background:var(--navy-deep);color:rgba(255,255,255,.6);padding:50px 0 40px;text-align:center;font-size:13px}
+  footer .logo{font-size:20px;margin-bottom:16px}
+  footer .slogan{font-family:var(--mincho);color:var(--gold-light);letter-spacing:.18em;margin-bottom:24px;font-size:15px}
+  footer .copy{font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-top:20px}
+
+  /* ===== Workplace / 環境 ===== */
+  .workplace{background:#fff}
+  .wp-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+  .wp-tile{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 16px 44px rgba(22,36,61,.1)}
+  .wp-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.7s cubic-bezier(.16,1,.3,1)}
+  .wp-tile:hover img{transform:scale(1.07)}
+  .wp-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,23,42,.62) 0%,rgba(13,23,42,.05) 42%,transparent 70%);opacity:.9;transition:.4s}
+  .wp-tile .cap{position:absolute;left:22px;bottom:20px;z-index:2;color:#fff}
+  .wp-tile .cap .en{display:block;font-family:var(--mincho);font-size:11.5px;letter-spacing:.26em;color:var(--gold-light);font-weight:600;margin-bottom:5px}
+  .wp-tile .cap .ja{font-family:var(--mincho);font-size:16px;font-weight:700;letter-spacing:.05em;line-height:1.4}
+  .wp-feature{grid-column:span 2;grid-row:span 2}
+  .wp-feature::after{background:linear-gradient(150deg,rgba(13,23,42,.72) 0%,rgba(13,23,42,.28) 45%,rgba(13,23,42,.55) 100%)}
+  .wp-feature .cap{left:34px;bottom:34px;right:34px}
+  .wp-feature .cap .en{font-size:13px;letter-spacing:.3em;margin-bottom:12px}
+  .wp-feature .cap .ja{font-size:clamp(26px,3vw,34px);line-height:1.4;letter-spacing:.06em}
+  .wp-feature .cap .sub{margin-top:16px;font-family:var(--noto,inherit);font-size:13.5px;font-weight:300;line-height:1.95;color:rgba(255,255,255,.82);max-width:430px}
+  .wp-wide{grid-column:span 2}
+
+  /* ===== Reveal animation ===== */
+  .reveal{opacity:0;transform:translateY(36px);transition:.9s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== Responsive ===== */
+  @media(max-width:860px){
+    .why-grid{grid-template-columns:1fr;gap:18px}
+    .field-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+    .field-card{min-height:200px;padding:30px 22px 26px}
+    .band-grid{grid-template-columns:repeat(2,1fr);gap:40px 20px}
+    .iv,.iv:nth-child(even){grid-template-columns:1fr}
+    .iv:nth-child(even) .iv-photo{order:0}
+    .iv-photo{min-height:300px}
+    .iv-body{padding:38px 28px}
+    .wp-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px;gap:12px}
+    .wp-feature{grid-column:span 2;grid-row:span 1;min-height:260px}
+    .wp-feature .cap{left:24px;right:24px;bottom:24px}
+    .wp-feature .cap .sub{display:none}
+    .wp-wide{grid-column:span 2}
+    .req-row{grid-template-columns:1fr}
+    .req-row dt{padding:14px 22px}
+    .req-row dd{padding:18px 22px}
+    header{padding:14px 18px}
+    .nav-cta{padding:9px 18px;font-size:12px}
+    .sec{padding:84px 0}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="logo">成友建設<span>SEIYU KENSETSU</span></div>
+  <a href="#entry" class="nav-cta">エントリー</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">RECRUITING 2026</span>
+    <h1>
+      世界に一つ、<br>
+      <span class="accent">成友の家づくり。</span>
+    </h1>
+    <p class="lead">
+      性能とデザインを、どこまでも追求する。<br>
+      自分が本当に良いと思える家を、胸を張ってお客様に届ける。<br>
+      そんな仕事に、一緒に挑戦しませんか。
+    </p>
+    <div class="hero-actions">
+      <a href="#entry" class="btn-primary">エントリーする</a>
+      <a href="#interview" class="btn-ghost">社員インタビューを見る →</a>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- WHY -->
+<section class="sec why" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="en">Why Seiyu</span>
+      <h2><span class="accent">だから、成友建設。</span></h2>
+      <p>大手住宅メーカー出身者も、未経験者も、元お客様も。<br>多様な仲間が、同じ想いでこの会社を選びました。</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-num">01</div>
+        <h3>胸を張って<br>提案できる家</h3>
+        <p>性能も品質も自信を持てる家だから、数字のためではなく「自分が良いと思うもの」をお客様に提案できる。それが成友建設の営業のスタンスです。</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">02</div>
+        <h3>現場の美しさが<br>語る、仕事への姿勢</h3>
+        <p>整理整頓された現場、職人さんとの良い関係、品質への真摯な姿勢。住宅業界の人間が見て「ここで働きたい」と感じる、本物のものづくりがあります。</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">03</div>
+        <h3>前向きで、<br>挑戦できるチーム</h3>
+        <p>「まずやってみよう」の文化。若手の意見も真剣に聞き、外部研修や勉強会で共に学ぶ。失敗しても先輩が支える、安心して挑戦できる環境です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS BAND -->
+<section class="band">
+  <div class="wrap band-grid">
+    <div class="band-item reveal"><div class="num sm">性能<small>×</small>デザイン</div><div class="label">追求し続ける家づくり</div></div>
+    <div class="band-item reveal"><div class="num">20<small>年</small></div><div class="label">構造・防水保証</div></div>
+    <div class="band-item reveal"><div class="num">ZEH</div><div class="label">高断熱・省エネ住宅対応</div></div>
+    <div class="band-item reveal"><div class="num">4<small>領域</small></div><div class="label">営業・設計・工事・管理</div></div>
+  </div>
+</section>
+
+<!-- FIELDS -->
+<section class="sec fields" id="fields">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="en">Our Fields</span>
+      <h2>家づくりを支える、4つの仕事。</h2>
+      <p>営業・設計・工事・管理。それぞれの専門性が重なり合い、<br>「世界に一つ」の家が生まれます。</p>
+    </div>
+    <div class="field-grid">
+      <div class="field-card reveal">
+        <span class="fc-num">01</span>
+        <span class="fc-en">Sales</span>
+        <h3>営業</h3>
+        <p>お客様の人生に寄り添い、自分が本当に良いと思える家を提案する。喜びを分かち合う仕事です。</p>
+      </div>
+      <div class="field-card reveal">
+        <span class="fc-num">02</span>
+        <span class="fc-en">Design</span>
+        <h3>設計</h3>
+        <p>性能という土台の上に、美しさとお客様らしさを描く。設計から申請まで幅広く関われます。</p>
+      </div>
+      <div class="field-card reveal">
+        <span class="fc-num">03</span>
+        <span class="fc-en">Construction</span>
+        <h3>工事・品質管理</h3>
+        <p>現場を支え、職人さんと連携しながら、安心して長く暮らせる品質を守り抜く仕事です。</p>
+      </div>
+      <div class="field-card reveal">
+        <span class="fc-num">04</span>
+        <span class="fc-en">Management</span>
+        <h3>管理</h3>
+        <p>人が育ち、誰もが挑戦できる組織へ。働きやすい環境と仕組みを、後方からつくります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVIEWS -->
+<section class="sec interview" id="interview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="en">Member's Voice</span>
+      <h2>社員インタビュー</h2>
+      <p>成友建設で働く7人に、入社のきっかけと、<br>この会社で感じているやりがいを聞きました。</p>
+    </div>
+
+    <!-- 辻 -->
+    <article class="iv reveal">
+      <div class="iv-photo">
+        <span class="ph-tag">取締役 管理部長</span>
+        <img src="img/tsuji.jpg" alt="辻 裕昭｜取締役 管理部長">
+      </div>
+      <div class="iv-body">
+        <div class="iv-meta">
+          <span class="iv-name">辻 裕昭</span>
+          <span class="iv-role">取締役 管理部長</span>
+        </div>
+        <div class="iv-facts">
+          <span>入社16年</span><span>52歳</span><span>趣味：ランニング・バイク・ツーリング</span>
+        </div>
+        <p class="iv-quote">やりたいことが、やりやすい会社。</p>
+        <p class="iv-text">住宅業界で長く総務・人事に携わってきました。成友建設へ入社したきっかけは、一緒に働いていた上司からの誘い。当時は会社を詳しく知っていたわけではなく、「この人の力になりたい」という想いで入社したことを覚えています。気が付けば16年。今は管理部門の責任者として、組織づくりに携わっています。</p>
+        <p class="iv-text">成友建設の魅力を聞かれたら、迷わず「やりたいことがやりやすい会社」と答えます。何でも自由という意味ではありません。目的や想いをしっかり伝えれば、挑戦を応援してくれる文化がある。これは他社と比べても、大きな特徴だと思います。</p>
+        <p class="iv-text">最近は20代の若手社員も増えてきました。彼らが成長し、次の成友建設を支える存在になってほしい。困った時に相談でき、部署を超えて助け合える——そんな「人が育つ環境づくり」に、これからも力を入れていきます。</p>
+        <div class="iv-president"><b>社長ってどんな人？</b>常に学び続け、新しいことに挑戦する人です。</div>
+      </div>
+    </article>
+
+    <!-- 藤井 -->
+    <article class="iv reveal">
+      <div class="iv-photo">
+        <span class="ph-tag">営業部長</span>
+        <img src="img/fujii.jpg" alt="藤井 健｜営業部長">
+      </div>
+      <div class="iv-body">
+        <div class="iv-meta">
+          <span class="iv-name">藤井 健</span>
+          <span class="iv-role">営業部長</span>
+        </div>
+        <div class="iv-facts">
+          <span>入社15年以上</span><span>49歳</span><span>趣味：仲間との食事・お酒</span>
+        </div>
+        <p class="iv-quote">大手住宅メーカーを経験したからこそ分かる、成友建設の魅力。</p>
+        <p class="iv-text">もともと住友林業で約10年勤務し、その後システム会社へ転職。その経験を通じて「やっぱり自分は家づくりが好きなんだ」と改めて気付きました。家づくりは、お客様の人生に深く関わる仕事。家族の将来や夢を形にしていくことに、強くやりがいを感じていました。</p>
+        <p class="iv-text">成友建設のことは以前から知っていました。住友林業の家を施工していた会社で、印象に残っていたのが「現場の綺麗さ」。整理整頓、職人さんとの関係、品質への考え方——そのどれもが素晴らしかった。だからここで働こうと思ったんです。</p>
+        <p class="iv-text">営業として大切にしているのは「自分が良いと思うものを提案すること」。メンバーにもよく言うんです、「まず自分が好きになれる家を提案しよう」と。数字だけを追うのではなく、お客様に本当に喜んでいただける仕事をしてほしい。今の営業部は、成長や生き方まで自然に語り合える、とても前向きなチームです。</p>
+        <div class="iv-president"><b>社長ってどんな人？</b>常に新しいことを学び続け、挑戦を止めない人です。</div>
+      </div>
+    </article>
+
+    <!-- 草開 -->
+    <article class="iv reveal">
+      <div class="iv-photo">
+        <span class="ph-tag">営業</span>
+        <img src="img/kusabiraki.jpg" alt="草開 啓太｜営業">
+      </div>
+      <div class="iv-body">
+        <div class="iv-meta">
+          <span class="iv-name">草開 啓太</span>
+          <span class="iv-role">営業</span>
+        </div>
+        <div class="iv-facts">
+          <span>6年目</span><span>30歳</span><span>趣味：ゴルフ・バーベキュー</span>
+        </div>
+        <p class="iv-quote">お客様だった私が、社員になった理由。</p>
+        <p class="iv-text">実は私は、もともと成友建設のお客様でした。前職は製薬会社の製造職。住宅業界とはまったく違う仕事をしていました。そんな私が成友建設で家を建てたことが、人生の転機になったんです。家づくりを進める中で感じたのは、会社の雰囲気の良さと、社長をはじめとする社員の皆さんの人柄。「この人たちと一緒に働いてみたい」と思うようになりました。</p>
+        <p class="iv-text">営業になって感じるのは、自分自身が成友建設の家に住んでいることの強み。住み心地も、性能も、快適さも、すべて自分が体験していること。だからこそ、自信を持って提案できます。「もし自分が家を建てるなら、また成友建設で建てたい」——そう思える家だからこそ、やりがいがあります。</p>
+        <p class="iv-text">成友建設は、自分の考えを形にしやすい会社です。営業のやり方も一つではなく、自分なりに考え、挑戦し、それを評価してもらえる。今後の目標は年間20棟受注。一人でも多くのお客様に「成友建設で建てて良かった」と言っていただくことです。</p>
+        <div class="iv-president"><b>社長ってどんな人？</b>建築だけではなく、福祉事業など新しいことにも挑戦している視野の広い人です。</div>
+      </div>
+    </article>
+
+    <!-- 金森 -->
+    <article class="iv reveal">
+      <div class="iv-photo">
+        <span class="ph-tag">営業</span>
+        <img src="img/kanamori.jpg" alt="金森 瑞生｜営業" style="object-position:33% 32%">
+      </div>
+      <div class="iv-body">
+        <div class="iv-meta">
+          <span class="iv-name">金森 瑞生</span>
+          <span class="iv-role">営業</span>
+        </div>
+        <div class="iv-facts">
+          <span>1年半</span><span>27歳</span><span>趣味：漫画・アニメ・ゲーム・車・麻雀</span>
+        </div>
+        <p class="iv-quote">未経験から、住宅営業へ。</p>
+        <p class="iv-text">前職はブライダル業界。営業経験も、住宅の知識もありませんでした。だから最初は正直、不安しかなかった。それでも挑戦した理由は「お客様と長く関われる仕事がしたかった」から。結婚式も人生の大切なイベントですが、住宅はさらに長い時間をかけてお客様と関わります。その関係性に魅力を感じました。</p>
+        <p class="iv-text">入社して驚いたのは、若手の意見でもしっかり聞いてもらえること。「営業研修に参加したい」「こんな企画をやってみたい」という提案にも真剣に耳を傾けてくれます。「まずやってみよう」という文化があるので、挑戦しやすい。もちろん失敗もありますが、先輩たちが支えてくれるので安心してチャレンジできます。</p>
+        <p class="iv-text">一番嬉しいのは「金森さんと一緒に家づくりができて良かった」と言っていただけること。その言葉をいただくたびに、大変だったことも全部報われます。未経験からでも挑戦できる。そんな環境が、成友建設にはあります。</p>
+        <div class="iv-president"><b>社長ってどんな人？</b>とにかく楽しい人です。</div>
+      </div>
+    </article>
+
+    <!-- 栗山 -->
+    <article class="iv reveal">
+      <div class="iv-photo motif">
+        <span class="ph-tag">設計</span>
+        <span class="m-en">Design</span>
+        <span class="m-char">美</span>
+        <span class="m-sub">美しさを、住まいの細部に。</span>
+      </div>
+      <div class="iv-body">
+        <div class="iv-meta">
+          <span class="iv-name">栗山 真貴</span>
+          <span class="iv-role">設計</span>
+        </div>
+        <div class="iv-facts">
+          <span>入社4年目</span><span>49歳</span><span>一級建築士・インテリアコーディネーター</span>
+        </div>
+        <p class="iv-quote">美しい家は、人の感性を育てる。</p>
+        <p class="iv-text">設計歴20年以上、住宅設計一筋で仕事をしてきました。成友建設へ入社した理由は、設計から申請業務まで幅広く関われる環境があったから。私は家づくり全体に関わりたいタイプなので、今の環境はとても自分に合っています。</p>
+        <p class="iv-text">設計で大切にしているのは「美しさ」です。もちろん住宅は性能が大事——暖かさ、空気環境、耐久性、どれも重要です。でも私はそこに「美しいこと」も必要だと思っています。建具の高さ、窓の配置、光の入り方、細かな納まり。こうした積み重ねが、家の印象を大きく変えます。</p>
+        <p class="iv-text">成友建設の家づくりは、まず性能ありき。WB工法を採用し、快適で健康的な住まいをつくっています。その上で、お客様らしさを表現するのが設計の役割。制約の中で最適解を探す、その過程こそが設計の面白さです。これからも、お客様が長く愛せる住まいを設計していきたいと思います。</p>
+        <div class="iv-president"><b>社長ってどんな人？</b>視野が広く、良い意味で自由な人です。</div>
+      </div>
+    </article>
+
+    <!-- 坂本 -->
+    <article class="iv reveal">
+      <div class="iv-photo">
+        <span class="ph-tag">工事部 品質管理</span>
+        <img src="img/sakamoto.jpg" alt="坂本 寛志｜工事部 品質管理チーム">
+      </div>
+      <div class="iv-body">
+        <div class="iv-meta">
+          <span class="iv-name">坂本 寛志</span>
+          <span class="iv-role">工事部 品質管理チーム</span>
+        </div>
+        <div class="iv-facts">
+          <span>入社23年以上</span><span>43歳</span><span>趣味：飲み歩き</span>
+        </div>
+        <p class="iv-quote">仲間がいるから、続けられる。</p>
+        <p class="iv-text">専門学校を卒業後、20歳頃から成友建設で働いています。気が付けば20年以上。今は工事部の中心メンバーとして、現場を支える立場になりました。職人さんとの打ち合わせ、工程管理、品質管理、お客様対応——一つの家が完成するまでには、本当に多くの人が関わっています。</p>
+        <p class="iv-text">私が一番大切にしているのはコミュニケーションです。朝の雑談も、現場での何気ない会話も。仕事の話だけでなく、人としての関係づくりが大事だと思っています。営業、設計、工事——どこか一つでもうまくいかなければ良い家はできません。だからこそ、チームワークを大切にしています。</p>
+        <p class="iv-text">現場監督は責任も大きく、大変な仕事です。それでも長く続けられた理由を聞かれたら「人が良いから」と答えます。困った時に助けてくれる仲間がいて、相談できる人がいる。だから頑張れる。住宅づくりが好きな方、仲間と一緒に成長したい方には、きっとやりがいを感じてもらえる会社です。</p>
+        <div class="iv-president"><b>社長ってどんな人？</b>新しいことに挑戦し続ける行動力のある人です。</div>
+      </div>
+    </article>
+
+    <!-- 吉田 -->
+    <article class="iv reveal">
+      <div class="iv-photo">
+        <span class="ph-tag">工事部 品質管理</span>
+        <img src="img/yoshida.jpg" alt="吉田 駿佑｜工事部 品質管理チーム">
+      </div>
+      <div class="iv-body">
+        <div class="iv-meta">
+          <span class="iv-name">吉田 駿佑</span>
+          <span class="iv-role">工事部 品質管理チーム</span>
+        </div>
+        <div class="iv-facts">
+          <span>入社5年目</span><span>33歳</span><span>趣味：プラモデル制作</span>
+        </div>
+        <p class="iv-quote">家づくりは毎回違うから、面白い。</p>
+        <p class="iv-text">もともとスーパーマーケットで働いていました。建築の知識も現場経験もなく、入社のきっかけはご縁。最初は「自分にできるのだろうか」と不安しかありませんでした。入社後は現場清掃や補修作業の手伝いなど、基本的なことから一つひとつ学んでいきました。</p>
+        <p class="iv-text">今は品質管理チームとして現場を担当しています。この仕事の面白さは、一棟として同じ家がないこと。間取りも素材もこだわりも、お客様ごとに違うから、毎回新しい発見があります。SNSで情報を集めたお客様から新しい提案をいただくこともあり、そのたびに自分自身も勉強になります。</p>
+        <p class="iv-text">私たちの仕事は、ただ家を建てることではなく、お客様が安心して長く暮らせる品質を守ること。趣味のプラモデルと同じで、細かい作業を丁寧に積み重ねることで完成度が変わります。未経験でも、学ぶ姿勢があれば成長できる。そんな環境が、成友建設にはあります。</p>
+        <div class="iv-president"><b>社長ってどんな人？</b>デジタル化や効率化を積極的に進める革新的な人です。</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- WORKPLACE -->
+<section class="sec workplace" id="workplace">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="en">Our Workplace</span>
+      <h2>働く場所も、<br>「成友らしさ」が宿る。</h2>
+      <p>自分たちが手がける家と同じように、性能とデザインにこだわった空間で。<br>明るく開かれたオフィスが、日々の挑戦を支えます。</p>
+    </div>
+    <div class="wp-grid reveal">
+      <div class="wp-tile wp-feature">
+        <img src="img/meeting.jpg" alt="Each person Seiyu ミーティングルーム">
+        <div class="cap">
+          <span class="en">Each Person, Seiyu</span>
+          <div class="ja">一人ひとりが、成友。</div>
+          <p class="sub">社員全員が主役。それぞれの個性と専門性を尊重し合いながら、「世界に一つ」の家づくりに向き合っています。</p>
+        </div>
+      </div>
+      <div class="wp-tile wp-wide">
+        <img src="img/office.jpg" alt="オフィス">
+        <div class="cap"><span class="en">Office</span><div class="ja">風通しのよいオフィス</div></div>
+      </div>
+      <div class="wp-tile">
+        <img src="img/lounge.jpg" alt="打合せスペース">
+        <div class="cap"><span class="en">Meeting</span><div class="ja">打合せスペース</div></div>
+      </div>
+      <div class="wp-tile">
+        <img src="img/stair.jpg" alt="社屋の階段">
+        <div class="cap"><span class="en">Design</span><div class="ja">細部までこだわる空間</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGE -->
+<section class="message" id="message">
+  <div class="wrap inner reveal">
+    <span class="en">Message</span>
+    <img class="portrait" src="img/portrait.jpg" alt="成友建設 代表">
+    <h2>家づくりを通じて、<br>人づくりもしていきたい。</h2>
+    <p>
+      良い家づくりをしていくためには、円滑なコミュニケーションが欠かせません。良いコミュニケーションの裏には、良い人間関係が欠かせません。そのためには、良い人でチームが構成されていく必要があります。良い人を育てる、育つ。そんな組織づくりをしていきたいと考えています。
+    </p>
+    <p>
+      住宅営業は、簡単な仕事ではありません。覚えることも多く、お客様の人生に関わる責任もあります。
+      でも、その分やりがいも大きい。お引渡しの日にいただく「ありがとう」は、何度経験しても嬉しいものです。
+      そんな想いを共にできる方と、一緒に働ける日を楽しみにしています。
+    </p>
+    <p class="signoff">成友建設株式会社　代表取締役社長<b>坂本 智志</b></p>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section class="sec req" id="requirements">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="en">Requirements</span>
+      <h2>募集要項</h2>
+    </div>
+    <dl class="req-table reveal">
+      <div class="req-row"><dt>募集職種</dt><dd>営業／設計／工事・品質管理／管理（バックオフィス）<span style="display:block;color:#9aa3b2;font-size:12px;margin-top:6px">※募集状況は職種により異なります。詳細はお問い合わせください</span></dd></div>
+      <div class="req-row"><dt>雇用形態</dt><dd>正社員</dd></div>
+      <div class="req-row"><dt>応募資格</dt><dd>未経験歓迎／業界経験者も歓迎。住宅が好きな方、人と関わることが好きな方を求めています。<span style="display:block;color:#9aa3b2;font-size:12px;margin-top:6px">※詳細条件は面談時にご案内します（記載内容は仮です。確定情報に差し替えてください）</span></dd></div>
+      <div class="req-row"><dt>勤務地</dt><dd>富山県（成友建設株式会社 本社）</dd></div>
+      <div class="req-row"><dt>研修・教育</dt><dd>外部研修・勉強会への参加支援あり。先輩社員のサポート体制が整っており、未経験からでも安心して挑戦できます。</dd></div>
+      <div class="req-row"><dt>選考の流れ</dt><dd>エントリー → 書類選考 → 面接 → 内定<span style="display:block;color:#9aa3b2;font-size:12px;margin-top:6px">※フローは仮です。実際の選考プロセスに合わせて調整してください</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- CTA / ENTRY -->
+<section class="cta" id="entry">
+  <div class="wrap reveal">
+    <h2>まずは、話を聞きにきませんか。</h2>
+    <p>あなたの「やってみたい」を、成友建設で形にしてください。</p>
+    <a href="#" class="btn-primary" onclick="alert('応募フォームのリンクをこちらに設定してください');return false;">エントリーフォームへ</a>
+    <p class="cta-sub">お電話でのお問い合わせ：<a href="tel:076-425-4053">076-425-4053</a>（成友建設株式会社）</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">成友建設株式会社</div>
+    <div class="slogan">世界に一つ 成友の家づくり</div>
+    <div class="copy">&copy; 2026 SEIYU KENSETSU CO., LTD. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const header=document.getElementById('header');
+  window.addEventListener('scroll',()=>{
+    header.classList.toggle('scrolled',window.scrollY>40);
+  });
+  // reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
